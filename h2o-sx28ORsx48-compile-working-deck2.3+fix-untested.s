@@ -1287,7 +1287,9 @@ V9_CONSOLE_17_BIOS
 ;:set_V14					
 V14_CONSOLE_22_BIOS
                     setb          V10_FLAG
-                    setb          V14_FLAG
+					
+            ;        setb          V14_FLAG			;;;; redunant set v14 flag???? test is it removed todo is actually test the changes in this file
+			
                     mov           w,#212;$d4
                     mov           VAR_DC3,w
                     mov           w,#169;$a9
