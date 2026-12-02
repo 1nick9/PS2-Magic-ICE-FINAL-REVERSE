@@ -1260,10 +1260,16 @@ CHECK_V9to14_REV
                     mov           w,VAR_BIOS_REV-w				;does VAR_BIOS_REV = 0 ;2.0bios v12
                     snb           z
                     jmp           V12_CONSOLE_20_BIOS
-                    mov           w,#$32
-                    mov           w,VAR_BIOS_REV-w
-                    snb           z
+             
+					
+		;			mov           w,#$32								; bugged 2.3+ bios check for patch load will cause if not 2.2 to assume is a 1.6 v5678 preload fall into.  
+         ;           mov           w,VAR_BIOS_REV-w						; so 2.3 patched decka never would have worked
+          ;          snb           z									; fix as below just check if flag set from W region previous
+
+				    snb           V14_FLAG
                     jmp           V14_CONSOLE_22_BIOS
+
+					
                     mov           w,#48;$30
                     mov           VAR_DC3,w
                     mov           w,#125;$7d
